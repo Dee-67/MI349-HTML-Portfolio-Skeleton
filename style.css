@@ -4,7 +4,7 @@
 	--color-surface: #ffffff;
 	--color-text: #080808;
 	--color-muted: #59645d;
-	--color-accent: #cae6f0;
+	--color-accent: #413c58;
 	--color-border: #51574e;
 
 	--font-body: "Times New Roman", sans-serif;
@@ -24,7 +24,7 @@
 
 main {
 	display: flex;
-	color: var(--color-page)
+	color: var(--color-text)
 }
 
 body {
