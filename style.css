@@ -80,7 +80,7 @@ main {
 	width: min(var(--content-width), calc(100% - 3rem));
 	margin: 0 auto;
 }
-
+/* The new homepage markup is in place and its structure passes the editor’s checks. I’m styling the composition now: a soft green editorial hero, staggered color-block tiles overlapping its base, and a responsive layout with the fade motion disabled for visitors who prefer reduced motion. */
 .showcase {
 	display: grid;
 	grid-template-columns: 1.1fr 0.9fr;
@@ -307,7 +307,9 @@ footer p {
 	font-family: var(--font-heading);
 	font-size: 1.6rem;
 }
-
+/* I’ve made both changes. In facts.html, the channel screenshot is now in its own <figure> instead of inside the facts list. In style.css, .facts-image limits it to 26rem wide while keeping it responsive and preserving its proportions.
+For projects.html, each screenshot now uses the same <figure> and <figcaption> structure. The gallery CSS in style.css lays those figures out in responsive columns, with consistent image areas so screenshots and code samples line up neatly.
+The editor reports no errors in the updated files. */
 #facts ul {
 	padding-left: 1.25rem;
 	line-height: 1.8;
@@ -347,7 +349,9 @@ footer p {
 	font-size: 0.9rem;
 	line-height: 1.5;
 }
-
+/* Animations :I’ll inspect the current page structure and stylesheet to see how the portfolio is laid out, then I’ll shape the existing page into a fade-in showcase with a layered topic grid that fits its current style.
+The homepage already has the right content, but it is ungrouped and there’s no main wrapper; the stylesheet only grids project images. I’m checking the topic pages and available images now so the layered grid can link to real portfolio sections instead of inventing new content.
+The real topics are About, Projects, Facts, and Contact, and the portrait asset is present. I’ll make the homepage a portrait-led welcome showcase, then layer four linked topic tiles across its lower edge; the entrance fade will respect reduced-motion settings and collapse into a clean stack on small screens. */
 @keyframes fade-in {
 	from { opacity: 0; }
 	to { opacity: 1; }
