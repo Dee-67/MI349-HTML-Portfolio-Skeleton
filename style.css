@@ -317,7 +317,7 @@ The editor reports no errors in the updated files. */
 }
 
 .facts-image {
-	width: min(100%, 26rem);
+	width: min(100%, 15rem);
 	margin: 1.5rem 0 0;
 }
 
