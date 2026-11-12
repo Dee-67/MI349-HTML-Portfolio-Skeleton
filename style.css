@@ -98,7 +98,7 @@ main {
 
 .eyebrow,
 .topic-number {
-	color: (--color-text)
+	color: var(--color-text);
 	margin: 0;
 	font-size: 0.72rem;
 	font-weight: 700;
