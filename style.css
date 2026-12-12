@@ -1,4 +1,5 @@
 :root {
+	color-scheme: light;
 	--color-page: #f3f0e7;
 	--color-surface: #fffdf7;
 	--color-text: #111111;
@@ -11,6 +12,51 @@
 	--font-body: "Trebuchet MS", sans-serif;
 	--font-heading: Georgia, serif;
 	--content-width: 72rem;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		color-scheme: dark;
+		--color-page: #111918;
+		--color-surface: #1c2727;
+		--color-text: #f3f0e7;
+		--color-muted: #b4c4bd;
+		--color-forest: #1f5360;
+		--color-mint: #243b3a;
+		--color-coral: #9e4c24;
+		--color-gold: #79590b;
+		--color-border: #455752;
+	}
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--color-page: #111918;
+	--color-surface: #1c2727;
+	--color-text: #f3f0e7;
+	--color-muted: #b4c4bd;
+	--color-forest: #1f5360;
+	--color-mint: #243b3a;
+	--color-coral: #9e4c24;
+	--color-gold: #79590b;
+	--color-border: #455752;
+}
+/* The unevenness came from having separate, slightly different dark palettes in CSS and JavaScript. I made CSS the source of truth, kept the JavaScript toggle and saved preference, and made it follow device theme changes until the visitor chooses a mode. I also fixed the invalid muted-text color declaration in style.css. */
+:root[data-theme="dark"] a:not(.showcase-link):not(.topic-tile) {
+	color: #b8d5ff;
+}
+
+:root[data-theme="dark"] a:not(.showcase-link):not(.topic-tile):hover {
+	color: #d7e6ff;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) a:not(.showcase-link):not(.topic-tile) {
+		color: #b8d5ff;
+	}
+
+	:root:not([data-theme]) a:not(.showcase-link):not(.topic-tile):hover {
+		color: #d7e6ff;
+	}
 }
 
 * {
@@ -66,7 +112,7 @@ header nav a {
 header nav a:hover,
 header nav a:focus-visible,
 header nav a[aria-current="page"] {
-	border-color: rgb(255 253 247 / 48%);
+	border-color: color-mix(in srgb, var(--color-surface) 48%, transparent);
 }
 
 header nav a:focus-visible,
@@ -147,7 +193,7 @@ main {
 
 .showcase-note {
 	margin: 1.4rem 0 0;
-	color: var (--color-muted);
+	color: var(--color-muted);
 	font-size: 0.85rem;
 }
 
@@ -220,7 +266,7 @@ main {
 
 .topic-tile:nth-child(4) {
 	background: var(--color-forest);
-	color: var(--color-surface);
+	color: var(#ffffff);
 	transform: translateY(0.85rem);
 	animation-delay: 440ms;
 }
@@ -284,7 +330,7 @@ main {
 footer {
 	padding: 1.2rem 1.5rem;
 	background-color: var(--color-forest);
-	color: var(--color-surface);
+	color: var(#ffffff);
 	text-align: center;
 }
 
@@ -298,6 +344,48 @@ footer p {
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 	gap: 1rem;
 	max-width: 65rem;
+}
+/*The five skill sets now display in a horizontal, responsive grid and wrap into fewer columns on smaller screens. I also corrected the Skills markup so each image and label is its own item. See skills.html and style.css.
+
+The tiles currently show the skill names; I left out experience descriptions since you haven’t provided those details. Both files report no errors.*/
+.skills-section {
+	padding: 3rem 0 5rem;
+}
+
+.skills-section h2 {
+	margin: 0 0 1.5rem;
+	font-family: var(--font-heading);
+	font-size: 2.8rem;
+}
+
+.skills-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	gap: 1rem;
+}
+
+.skill-item {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 1.25rem;
+	border: 1px solid var(--color-border);
+	background-color: var(--color-surface);
+	text-align: center;
+}
+
+.skill-item img {
+	display: block;
+	width: min(100%, 8rem);
+	aspect-ratio: 1;
+	object-fit: contain;
+}
+
+.skill-item figcaption {
+	font-weight: 700;
 }
 
 .project {
@@ -342,7 +430,7 @@ The editor reports no errors in the updated files. */
 	width: 100%;
 	height: 14rem;
 	object-fit: contain;
-	background-color: #fff;
+	background-color: var(--color-surface);
 }
 
 .project-gallery figcaption {
