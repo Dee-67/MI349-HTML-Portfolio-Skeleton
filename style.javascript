@@ -10,9 +10,9 @@
     toggle.type = "button";
     toggle.style.cssText = [
       "padding: 0.55rem 0.8rem",
-      "border: 1px solid rgb(255 253 247 / 48%)",
+      "border: 1px solid rgb(239 214 172 / 48%)",
       "background: transparent",
-      "color: #fffdf7",
+      "color: #EFD6AC",
       "font: inherit",
       "cursor: pointer",
     ].join(";");
