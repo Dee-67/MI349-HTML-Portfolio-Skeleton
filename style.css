@@ -1,14 +1,18 @@
 :root {
 	color-scheme: light;
-	--color-page: #f3f0e7;
-	--color-surface: #fffdf7;
-	--color-text: #111111;
-	--color-muted: #52625c;
-	--color-forest: #066BD6;
-	--color-mint: #dcebe2;
-	--color-coral: #de6d10;
-	--color-gold: #e9bf62;
-	--color-border: #c5d1c8;
+	--color-page: #E9D8A6;
+	--color-surface: #94D2BD;
+	--color-text: #001219;
+	--color-muted: #005F73;
+	--color-forest: #001219;
+	--color-mint: #94D2BD;
+	--color-coral: #BB3E03;
+	--color-gold: #EE9B00;
+	--color-border: #005F73;
+	--color-on-forest: #E9D8A6;
+	--color-on-coral: #E9D8A6;
+	--color-on-gold: #001219;
+	--color-focus: #CA6702;
 	--font-body: "Trebuchet MS", sans-serif;
 	--font-heading: Georgia, serif;
 	--content-width: 72rem;
@@ -16,46 +20,54 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) {
 		color-scheme: dark;
-		--color-page: #111918;
-		--color-surface: #1c2727;
-		--color-text: #f3f0e7;
-		--color-muted: #b4c4bd;
-		--color-forest: #1f5360;
-		--color-mint: #243b3a;
-		--color-coral: #9e4c24;
-		--color-gold: #79590b;
-		--color-border: #455752;
+		--color-page: #001219;
+		--color-surface: #005F73;
+		--color-text: #E9D8A6;
+		--color-muted: #94D2BD;
+		--color-forest: #001219;
+		--color-mint: #005F73;
+		--color-coral: #9B2226;
+		--color-gold: #EE9B00;
+		--color-border: #94D2BD;
+		--color-on-forest: #E9D8A6;
+		--color-on-coral: #E9D8A6;
+		--color-on-gold: #001219;
+		--color-focus: #94D2BD;
 	}
 }
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
-	--color-page: #111918;
-	--color-surface: #1c2727;
-	--color-text: #f3f0e7;
-	--color-muted: #b4c4bd;
-	--color-forest: #1f5360;
-	--color-mint: #243b3a;
-	--color-coral: #9e4c24;
-	--color-gold: #79590b;
-	--color-border: #455752;
+	--color-page: #001219;
+	--color-surface: #005F73;
+	--color-text: #E9D8A6;
+	--color-muted: #94D2BD;
+	--color-forest: #001219;
+	--color-mint: #005F73;
+	--color-coral: #9B2226;
+	--color-gold: #EE9B00;
+	--color-border: #94D2BD;
+	--color-on-forest: #E9D8A6;
+	--color-on-coral: #E9D8A6;
+	--color-on-gold: #001219;
+	--color-focus: #94D2BD;
 }
 /* The unevenness came from having separate, slightly different dark palettes in CSS and JavaScript. I made CSS the source of truth, kept the JavaScript toggle and saved preference, and made it follow device theme changes until the visitor chooses a mode. I also fixed the invalid muted-text color declaration in style.css. */
 :root[data-theme="dark"] a:not(.showcase-link):not(.topic-tile) {
-	color: #b8d5ff;
+	color: #94D2BD;
 }
 
 :root[data-theme="dark"] a:not(.showcase-link):not(.topic-tile):hover {
-	color: #d7e6ff;
+	color: #E9D8A6;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) a:not(.showcase-link):not(.topic-tile) {
-		color: #b8d5ff;
+		color: #94D2BD;
 	}
 
 	:root:not([data-theme]) a:not(.showcase-link):not(.topic-tile):hover {
-		color: #d7e6ff;
+		color: #E9D8A6;
 	}
 }
 
@@ -68,10 +80,17 @@ html {
 }
 
 body {
+	display: flex;
+	min-height: 100vh;
+	flex-direction: column;
 	margin: 0;
 	color: var(--color-text);
 	background-color: var(--color-page);
 	font-family: var(--font-body);
+}
+
+a {
+	color: var(--color-muted);
 }
 
 header {
@@ -82,7 +101,7 @@ header {
 	gap: 1rem;
 	padding: 1rem max(1.5rem, calc((100vw - var(--content-width)) / 2));
 	background-color: var(--color-forest);
-	color: var(--color-surface);
+	color: var(--color-on-forest);
 }
 
 header h1 {
@@ -104,7 +123,7 @@ header nav a {
 	display: block;
 	padding: 0.55rem 0.8rem;
 	border: 1px solid transparent;
-	color: var(--color-surface);
+	color: var(--color-on-forest);
 	font-size: 0.9rem;
 	text-decoration: none;
 }
@@ -112,17 +131,18 @@ header nav a {
 header nav a:hover,
 header nav a:focus-visible,
 header nav a[aria-current="page"] {
-	border-color: color-mix(in srgb, var(--color-surface) 48%, transparent);
+	border-color: color-mix(in srgb, var(--color-on-forest) 48%, transparent);
 }
 
 header nav a:focus-visible,
 .showcase-link:focus-visible,
 .topic-tile:focus-visible {
-	outline: 3px solid var(--color-gold);
+	outline: 3px solid var(--color-focus);
 	outline-offset: 3px;
 }
 
 main {
+	flex: 1;
 	width: min(var(--content-width), calc(100% - 3rem));
 	margin: 0 auto;
 }
@@ -142,8 +162,7 @@ main {
 	max-width: 35rem;
 }
 
-.eyebrow,
-.topic-number {
+ .eyebrow {
 	color: var(--color-text);
 	margin: 0;
 	font-size: 0.72rem;
@@ -151,8 +170,12 @@ main {
 	text-transform: uppercase;
 }
 
-.eyebrow {
-	color: var( --color-text);
+.topic-number {
+	color: inherit;
+	margin: 0;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
 .showcase h2,
@@ -178,7 +201,7 @@ main {
 	margin-top: 0.75rem;
 	padding: 0.85rem 1rem;
 	background-color: var(--color-forest);
-	color: var(--color-surface);
+	color: var(--color-on-forest);
 	font-weight: 700;
 	text-decoration: none;
 }
@@ -189,6 +212,7 @@ main {
 
 .showcase-link:hover {
 	background-color: var(--color-mint);
+	color: var(--color-text);
 }
 
 .showcase-note {
@@ -254,26 +278,27 @@ main {
 
 .topic-tile:nth-child(2) {
 	background: var(--color-coral);
+	color: var(--color-on-coral);
 	transform: translateY(1.25rem);
 	animation-delay: 240ms;
 }
 
 .topic-tile:nth-child(3) {
 	background: var(--color-gold);
+	color: var(--color-on-gold);
 	transform: translateY(-0.5rem);
 	animation-delay: 340ms;
 }
 
 .topic-tile:nth-child(4) {
 	background: var(--color-forest);
-	color: var(#ffffff);
+	color: var(--color-on-forest);
 	transform: translateY(0.85rem);
 	animation-delay: 440ms;
 }
 
 .topic-number {
 	font-size: 0.66rem;
-	opacity: 0.75;
 }
 
 .topic-tile h3 {
@@ -326,11 +351,11 @@ main {
 .about-section div p:first-child {
 	margin-top: 0;
 }
-
+/* I updated style.css so the page uses a full-height column layout and <main> expands to fill extra space. The footer will sit at the bottom on short pages, while still following the content normally on longer pages.*/
 footer {
 	padding: 1.2rem 1.5rem;
 	background-color: var(--color-forest);
-	color: var(#ffffff);
+	color: var(--color-on-forest);
 	text-align: center;
 }
 
