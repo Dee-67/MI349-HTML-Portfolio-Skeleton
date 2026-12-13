@@ -370,9 +370,6 @@ footer p {
 	gap: 1rem;
 	max-width: 65rem;
 }
-/*The five skill sets now display in a horizontal, responsive grid and wrap into fewer columns on smaller screens. I also corrected the Skills markup so each image and label is its own item. See skills.html and style.css.
-
-The tiles currently show the skill names; I left out experience descriptions since you haven’t provided those details. Both files report no errors.*/
 .skills-section {
 	padding: 3rem 0 5rem;
 }
@@ -385,8 +382,8 @@ The tiles currently show the skill names; I left out experience descriptions sin
 
 .skills-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-	gap: 1rem;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.5rem;
 }
 
 .skill-item {
@@ -513,6 +510,12 @@ The real topics are About, Projects, Facts, and Contact, and the portrait asset 
 
 	main {
 		width: calc(100% - 1.5rem);
+	}
+/* I combined all eight skills into one grid: four columns make two evenly spaced rows on wider screens, and it switches to two columns on narrow screens. Updated skills.html and style.css. Whitespace validation passed for the changes. */
+
+	.skills-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
 	}
 
 	.showcase {

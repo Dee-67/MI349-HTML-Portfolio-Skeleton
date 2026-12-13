@@ -54,4 +54,8 @@
   } else {
     initializeThemeToggle();
   }
+  $("#my_elem").on("mousewheel", function(event) {
+  console.log(event.deltaX, event.deltaY, event.deltaFactor);
+});
+
 })();
