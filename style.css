@@ -1,18 +1,18 @@
 :root {
 	color-scheme: light;
-	--color-page: #EFD6AC;
-	--color-surface: #EFD6AC;
-	--color-text: #04151F;
-	--color-muted: #183A37;
-	--color-forest: #04151F;
-	--color-mint: #183A37;
-	--color-coral: #C44900;
-	--color-gold: #432534;
-	--color-border: #183A37;
-	--color-on-forest: #EFD6AC;
-	--color-on-coral: #EFD6AC;
-	--color-on-gold: #EFD6AC;
-	--color-focus: #C44900;
+	--color-page: #E9D8A6;
+	--color-surface: #94D2BD;
+	--color-text: #001219;
+	--color-muted: #005F73;
+	--color-forest: #001219;
+	--color-mint: #94D2BD;
+	--color-coral: #BB3E03;
+	--color-gold: #EE9B00;
+	--color-border: #005F73;
+	--color-on-forest: #E9D8A6;
+	--color-on-coral: #E9D8A6;
+	--color-on-gold: #001219;
+	--color-focus: #CA6702;
 	--font-body: "Trebuchet MS", sans-serif;
 	--font-heading: Georgia, serif;
 	--content-width: 72rem;
@@ -20,54 +20,54 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) {
 		color-scheme: dark;
-		--color-page: #04151F;
-		--color-surface: #183A37;
-		--color-text: #EFD6AC;
-		--color-muted: #EFD6AC;
-		--color-forest: #04151F;
-		--color-mint: #183A37;
-		--color-coral: #C44900;
-		--color-gold: #432534;
-		--color-border: #183A37;
-		--color-on-forest: #EFD6AC;
-		--color-on-coral: #EFD6AC;
-		--color-on-gold: #EFD6AC;
-		--color-focus: #C44900;
+		--color-page: #001219;
+		--color-surface: #005F73;
+		--color-text: #E9D8A6;
+		--color-muted: #94D2BD;
+		--color-forest: #001219;
+		--color-mint: #005F73;
+		--color-coral: #9B2226;
+		--color-gold: #EE9B00;
+		--color-border: #94D2BD;
+		--color-on-forest: #E9D8A6;
+		--color-on-coral: #E9D8A6;
+		--color-on-gold: #001219;
+		--color-focus: #94D2BD;
 	}
 }
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
-	--color-page: #04151F;
-	--color-surface: #183A37;
-	--color-text: #EFD6AC;
-	--color-muted: #EFD6AC;
-	--color-forest: #04151F;
-	--color-mint: #183A37;
-	--color-coral: #C44900;
-	--color-gold: #432534;
-	--color-border: #183A37;
-	--color-on-forest: #EFD6AC;
-	--color-on-coral: #EFD6AC;
-	--color-on-gold: #EFD6AC;
-	--color-focus: #C44900;
+	--color-page: #001219;
+	--color-surface: #005F73;
+	--color-text: #E9D8A6;
+	--color-muted: #94D2BD;
+	--color-forest: #001219;
+	--color-mint: #005F73;
+	--color-coral: #9B2226;
+	--color-gold: #EE9B00;
+	--color-border: #94D2BD;
+	--color-on-forest: #E9D8A6;
+	--color-on-coral: #E9D8A6;
+	--color-on-gold: #001219;
+	--color-focus: #94D2BD;
 }
 /* The unevenness came from having separate, slightly different dark palettes in CSS and JavaScript. I made CSS the source of truth, kept the JavaScript toggle and saved preference, and made it follow device theme changes until the visitor chooses a mode. I also fixed the invalid muted-text color declaration in style.css. */
 :root[data-theme="dark"] a:not(.showcase-link):not(.topic-tile) {
-	color: #EFD6AC;
+	color: #94D2BD;
 }
 
 :root[data-theme="dark"] a:not(.showcase-link):not(.topic-tile):hover {
-	color: #C44900;
+	color: #E9D8A6;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) a:not(.showcase-link):not(.topic-tile) {
-		color: #EFD6AC;
+		color: #94D2BD;
 	}
 
 	:root:not([data-theme]) a:not(.showcase-link):not(.topic-tile):hover {
-		color: #C44900;
+		color: #E9D8A6;
 	}
 }
 
@@ -162,8 +162,7 @@ main {
 	max-width: 35rem;
 }
 
-.eyebrow,
-.topic-number {
+ .eyebrow {
 	color: var(--color-text);
 	margin: 0;
 	font-size: 0.72rem;
@@ -171,8 +170,12 @@ main {
 	text-transform: uppercase;
 }
 
-.eyebrow {
-	color: var( --color-text);
+.topic-number {
+	color: inherit;
+	margin: 0;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
 .showcase h2,
@@ -296,7 +299,6 @@ main {
 
 .topic-number {
 	font-size: 0.66rem;
-	opacity: 0.75;
 }
 
 .topic-tile h3 {
