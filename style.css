@@ -351,6 +351,115 @@ main {
 .about-section div p:first-child {
 	margin-top: 0;
 }
+/* I updated about.html and style.css to give the bio and portrait a highlighted layout, make Interests and Facts separate accent-topped cards, and stack them on smaller screens. The whitespace check passed. */
+.about-page,
+.interests-section {
+	padding: 3rem 0;
+}
+
+.about-page > .eyebrow,
+.interests-section > .eyebrow {
+	margin: 0 0 0.5rem;
+	color: var(--color-coral);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.about-page h2,
+.interests-section h2 {
+	margin: 0 0 1.5rem;
+	font-family: var(--font-heading);
+	font-size: clamp(2.2rem, 5vw, 3.2rem);
+	font-weight: 400;
+	line-height: 1.1;
+}
+
+.about-content {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 4rem);
+	padding: clamp(1.25rem, 4vw, 3rem);
+	border: 1px solid var(--color-border);
+	border-left: 0.4rem solid var(--color-coral);
+	background-color: var(--color-surface);
+}
+
+.about-content > img {
+	display: block;
+	width: min(100%, 22rem);
+	aspect-ratio: 1;
+	justify-self: center;
+	border: 0.5rem solid var(--color-page);
+	object-fit: cover;
+}
+
+.about-text {
+	max-width: 44rem;
+	color: var(--color-muted);
+	font-size: 1.05rem;
+	line-height: 1.8;
+}
+
+.about-text p {
+	margin: 0 0 1rem;
+}
+
+.about-text p:last-child {
+	margin-bottom: 0;
+}
+
+.interest-facts-content {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+.interest,
+.facts {
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border: 1px solid var(--color-border);
+	background-color: var(--color-surface);
+}
+
+.interest {
+	border-top: 0.35rem solid var(--color-coral);
+}
+
+.facts {
+	border-top: 0.35rem solid var(--color-gold);
+}
+
+.interest h3,
+.facts h3 {
+	margin: 0 0 1rem;
+	font-family: var(--font-heading);
+	font-size: 1.6rem;
+}
+
+.interest ul,
+.facts ul {
+	padding-left: 1.25rem;
+	color: var(--color-muted);
+	line-height: 1.7;
+}
+
+.interest p {
+	color: var(--color-muted);
+	line-height: 1.7;
+}
+
+.interest li,
+.facts li {
+	margin-bottom: 0.5rem;
+}
+
+.facts ul {
+	margin-bottom: 0;
+}
+
 /* I updated style.css so the page uses a full-height column layout and <main> expands to fill extra space. The footer will sit at the bottom on short pages, while still following the content normally on longer pages.*/
 footer {
 	padding: 1.2rem 1.5rem;
@@ -491,6 +600,10 @@ The real topics are About, Projects, Facts, and Contact, and the portrait asset 
 	.about-section {
 		padding-inline: 3rem;
 	}
+
+	.about-content {
+		gap: 1.5rem;
+	}
 }
 
 @media (max-width: 38rem) {
@@ -551,6 +664,20 @@ The real topics are About, Projects, Facts, and Contact, and the portrait asset 
 
 	.about-section .eyebrow {
 		grid-column: auto;
+	}
+
+	.about-page,
+	.interests-section {
+		padding-block: 2rem;
+	}
+
+	.about-content,
+	.interest-facts-content {
+		grid-template-columns: 1fr;
+	}
+
+	.about-content > img {
+		width: min(100%, 18rem);
 	}
 }
 
