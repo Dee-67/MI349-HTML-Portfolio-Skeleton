@@ -3,7 +3,7 @@
 	--color-page: #E9D8A6;
 	--color-surface: #94D2BD;
 	--color-text: #001219;
-	--color-muted: #005F73;
+	--color-muted: #00586B;
 	--color-forest: #001219;
 	--color-mint: #94D2BD;
 	--color-coral: #BB3E03;
@@ -12,7 +12,7 @@
 	--color-on-forest: #E9D8A6;
 	--color-on-coral: #E9D8A6;
 	--color-on-gold: #001219;
-	--color-focus: #CA6702;
+	--color-focus: #00586B;
 	--font-body: "Trebuchet MS", sans-serif;
 	--font-heading: Georgia, serif;
 	--content-width: 72rem;
@@ -146,6 +146,55 @@ main {
 	width: min(var(--content-width), calc(100% - 3rem));
 	margin: 0 auto;
 }
+
+.skip-link {
+	position: absolute;
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 10;
+	padding: 0.75rem 1rem;
+	transform: translateY(-150%);
+	background-color: var(--color-forest);
+	color: var(--color-on-forest);
+}
+
+.skip-link:focus {
+	transform: translateY(0);
+}
+
+.theme-toggle {
+	padding: 0.55rem 0.8rem;
+	border: 1px solid color-mix(in srgb, var(--color-on-forest) 48%, transparent);
+	background: transparent;
+	color: var(--color-on-forest);
+	font: inherit;
+	cursor: pointer;
+}
+
+.theme-toggle:hover {
+	background-color: var(--color-surface);
+	color: var(--color-text);
+}
+
+.theme-toggle:focus-visible,
+.skip-link:focus-visible {
+	outline: 3px solid var(--color-focus);
+	outline-offset: 3px;
+}
+
+header nav a:focus-visible,
+header .theme-toggle:focus-visible,
+.showcase-link:focus-visible,
+.skip-link:focus-visible {
+	outline-color: var(--color-on-forest);
+}
+
+.topic-tile:focus-visible {
+	z-index: 1;
+	outline-color: var(--color-on-forest);
+	box-shadow: 0 0 0 6px var(--color-forest);
+}
+
 /* The new homepage markup is in place and its structure passes the editor’s checks. I’m styling the composition now: a soft green editorial hero, staggered color-block tiles overlapping its base, and a responsive layout with the fade motion disabled for visitors who prefer reduced motion. */
 .showcase {
 	display: grid;
@@ -232,7 +281,7 @@ main {
 .showcase-portrait img {
 	display: block;
 	width: 100%;
-	 aspect-ratio: 4 / 5;
+	aspect-ratio: 2 / 3;
 	border: 0.65rem solid var(--color-surface);
 	object-fit: cover;
 }
@@ -360,7 +409,7 @@ main {
 .about-page > .eyebrow,
 .interests-section > .eyebrow {
 	margin: 0 0 0.5rem;
-	color: var(--color-coral);
+	color: var(--color-muted);
 	font-size: 0.75rem;
 	font-weight: 700;
 	letter-spacing: 0.12em;
@@ -526,6 +575,43 @@ footer p {
 .project h3 {
 	font-family: var(--font-heading);
 	font-size: 1.6rem;
+}
+
+#projects > h2,
+#contact h2 {
+	margin: 3rem 0 1.5rem;
+	font-family: var(--font-heading);
+	font-size: clamp(2.2rem, 5vw, 3.2rem);
+	font-weight: 400;
+}
+
+#contact {
+	padding-bottom: 3rem;
+}
+
+.contact-methods {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+.contact-method {
+	padding: 1.5rem;
+	border: 1px solid var(--color-border);
+	border-top: 0.35rem solid var(--color-coral);
+	background-color: var(--color-surface);
+	line-height: 1.7;
+}
+
+.contact-method h3 {
+	margin: 0 0 1rem;
+	font-family: var(--font-heading);
+	font-size: 1.5rem;
+}
+
+.contact-method a {
+	overflow-wrap: anywhere;
 }
 /* I’ve made both changes. In facts.html, the channel screenshot is now in its own <figure> instead of inside the facts list. In style.css, .facts-image limits it to 26rem wide while keeping it responsive and preserving its proportions.
 For projects.html, each screenshot now uses the same <figure> and <figcaption> structure. The gallery CSS in style.css lays those figures out in responsive columns, with consistent image areas so screenshots and code samples line up neatly.

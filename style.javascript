@@ -8,14 +8,7 @@
 
     const toggle = document.createElement("button");
     toggle.type = "button";
-    toggle.style.cssText = [
-      "padding: 0.55rem 0.8rem",
-      "border: 1px solid rgb(233 216 166 / 48%)",
-      "background: transparent",
-      "color: #E9D8A6",
-      "font: inherit",
-      "cursor: pointer",
-    ].join(";");
+    toggle.className = "theme-toggle";
     header.append(toggle);
 
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -54,8 +47,4 @@
   } else {
     initializeThemeToggle();
   }
-  $("#my_elem").on("mousewheel", function(event) {
-  console.log(event.deltaX, event.deltaY, event.deltaFactor);
-});
-
 })();
