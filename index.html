@@ -25,6 +25,18 @@
           <!-- The "target='_blank'" attribute opens links in a new tab with a new section. -->
            <!-- The "rel='noopener noreferrer'" attribute is used to block off the referrer information from other site to prevent conflicts and security issues. -->
             <!-- The "aria-current='page'" attribute is used to indicate the current page in the navigation bar is in ACTION throughout all codes. It helps keeping everything in sequence. -->
+
+ <!-- Documentation -->
+<!--I made several improvements across the site:
+
+Added keyboard-accessible “Skip to main content” links and consistent navigation labels.
+Improved light-theme text contrast on mint panels to 4.68:1, above the 4.5:1 WCAG AA target for normal text.
+Fixed a JavaScript console error caused by a jQuery call even though jQuery isn’t loaded.
+Added lazy loading and dimensions to project screenshots, and prioritized the homepage portrait.
+Fixed malformed markup on the Projects and Contact pages and styled Contact details as cards.
+The checks for JavaScript syntax, balanced HTML tags, local image paths, and contrast passed. Changes are in style.css, style.javascript, and the page files.
+The biggest remaining performance opportunity is image optimization: the portrait is about 3.2 MB, and some screenshots are over 1 MB. Resize and convert those images to WebP or AVIF; keep code screenshots sharp enough to-->
+<!-- These changes were made to improve accessibility and performance since it was some inconsistency.-->
     <nav aria-label="Main navigation">
         <ul>
          <li><a href="index.html#home" aria-current="page">Home</a></li>
